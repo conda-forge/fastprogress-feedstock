@@ -1,13 +1,13 @@
 {% set name = "fastprogress" %}
-{% set version = "1.1.6" %}
+{% set version = "1.1.8" %}
 
 package:
   name: {{ name }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 7de3a5b136fdf0a9763c19180d0bdfc1bb8c6172b09123c0e4ba272d0c092d0c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 9d139f7b50313ca477f05a35502740a9dd00bd00da3a13aeb6ee4e8e595b842a
 
 build:
   script: {{ PYTHON }} -m pip install . --no-deps -vv
