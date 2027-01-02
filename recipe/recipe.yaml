@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  version: "1.1.10"
+
+package:
+  name: fastprogress
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/f/fastprogress/fastprogress-${{ version }}.tar.gz
+  sha256: dcad42b1af2e781afb61aac6910a1c1d7646e2b965b946fb5683d75642e205df
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - fastcore >=1.10.0
+    - python-fasthtml >=0.12.34
+    # imported for notebook output but not declared upstream
+    - ipython
+
+tests:
+  - python:
+      imports:
+        - fastprogress
+        - fastprogress.fastprogress
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - python -c "from fastprogress import progress_bar; assert sum(progress_bar(range(5))) == 10"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/AnswerDotAI/fastprogress
+  repository: https://github.com/AnswerDotAI/fastprogress
+  documentation: https://fastprogress.fast.ai/
+  summary: A fast and simple progress bar for Jupyter Notebook and console.
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - andersy005
+    - killua156
